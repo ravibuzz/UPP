@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado Avançado: Lesões por Pressão</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .correct { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+        .incorrect { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .selected { border-color: #3b82f6; background-color: #eff6ff; ring: 2px; }
+        .hidden-content { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen pb-20">
+
+    <!-- Header -->
+    <header class="bg-blue-700 text-white py-8 px-4 shadow-lg mb-8">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-2xl md:text-3xl font-bold mb-2">Simulado de Alta Performance: Feridas Complexas</h1>
+            <p class="text-blue-100 opacity-90">Preparatório: Faculdade de Medicina, Residência Médica, ENARE/ENAMED</p>
+            <div class="mt-6 flex flex-wrap gap-4 text-sm">
+                <span class="bg-blue-600 px-3 py-1 rounded-full border border-blue-400">Total: 24 Questões</span>
+                <span class="bg-blue-600 px-3 py-1 rounded-full border border-blue-400">Nível: Difícil</span>
+                <span id="score-display" class="bg-white text-blue-700 px-3 py-1 rounded-full font-bold">Acertos: 0/24</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4">
+        <div id="quiz-container">
+            <!-- Questions will be injected here by JS -->
+        </div>
+    </main>
+
+    <script>
+        const questions = [
+            // Tópico 1
+            {
+                id: 1,
+                topic: "Fisiopatologia, Fatores Mecânicos e Alterações Fisiológicas",
+                enunciation: "Um paciente idoso, de 82 anos, restrito ao leito em unidade de terapia intensiva, costuma escorregar na cama quando a cabeceira é elevada a 45 graus. A equipe de enfermagem nota o aparecimento de uma lesão profunda na região sacral, apesar de a pele externa não apresentar maceração inicial. Considerando os princípios biomecânicos envolvidos na patogênese desse tipo de lesão, assinale a alternativa que descreve corretamente a força mecânica predominante e seu impacto tecidual:",
+                options: [
+                    "O excesso de atrito gerado pela roupa de cama causou escoriação superficial, que rapidamente evoluiu para isquemia crônica devido à hipóxia capilar.",
+                    "O cisalhamento atuou como uma força perpendicular à superfície da pele, comprimindo os vasos sanguíneos diretamente contra o periósteo sacral.",
+                    "A força mecânica gerada promoveu um deslizamento interno em que a pele permaneceu fixa, enquanto a fáscia e o músculo se deslocaram em direções opostas, distorcendo os vasos sanguíneos e gerando dano estrutural profundo.",
+                    "A umidade excessiva na região sacral aumentou o coeficiente de pressão local, fazendo com que a média de fechamento capilar de 32 mmHg fosse ultrapassada mais rapidamente.",
+                    "O dano ocorreu primariamente na derme devido à perda de fibras colágenas associada ao envelhecimento, tornando os tecidos subcutâneos refratários à tração."
+                ],
+                answer: 2,
+                commentary: "A) Incorreta. Atrito causa lesão superficial (abrasão). B) Incorreta. Cisalhamento é força paralela, não perpendicular. C) CORRETA. Define precisamente o cisalhamento: pele fixa contra a superfície e tecidos profundos deslizando, causando distorção vascular e isquemia profunda. D) Incorreta. Umidade altera o atrito, mas a descrição foca em cisalhamento. E) Incorreta. A falha descrita é mecânica externa, não degeneração idiopática da derme."
+            },
+            {
+                id: 2,
+                topic: "Fisiopatologia, Fatores Mecânicos e Alterações Fisiológicas",
+                enunciation: "Ao avaliar a relação entre a intensidade da pressão aplicada, o tempo de exposição e a viabilidade dos tecidos moles sobre proeminências ósseas, é fundamental compreender a tolerância das diferentes camadas anatômicas. Sobre esse tema, assinale a afirmação correta:",
+                options: [
+                    "A pele é significativamente mais suscetível à lesão isquêmica do que o tecido muscular, necessitando de menor tempo de exposição a pressões elevadas para necrosar.",
+                    "A aplicação de uma mesma magnitude de pressão sobre uma área extensa resulta em danos mais rápidos e severos do que quando concentrada em uma área anatômica menor.",
+                    "O tecido muscular necessita de pressões menores e menor duração de exposição para sofrer lesão isquêmica em comparação à pele, devido à sua maior atividade metabólica.",
+                    "A isquemia tecidual e subsequente inflamação secundária só ocorrem quando a pressão ascendente do colchão ultrapassa 100 mmHg contínuos por 12 horas.",
+                    "A adição de cisalhamento em uma área de pressão exige níveis drasticamente maiores de pressão vertical para que a isquemia crônica se instale no tecido adiposo subcutâneo."
+                ],
+                answer: 2,
+                commentary: "A) Incorreta. O músculo é mais sensível. B) Incorreta. Pressão em área menor (concentrada) é mais prejudicial. C) CORRETA. O músculo tem maior atividade metabólica e sofre isquemia mais rapidamente que a pele sob pressão. D) Incorreta. Pressões acima de 32 mmHg já iniciam o processo isquêmico. E) Incorreta. O cisalhamento reduz o nível de pressão necessária para causar isquemia."
+            },
+            {
+                id: 3,
+                topic: "Fisiopatologia, Fatores Mecânicos e Alterações Fisiológicas",
+                enunciation: "O envelhecimento cutâneo é um fator de risco intrínseco incontestável para a quebra da integridade do tegumento. Uma paciente de 75 anos apresenta pele extremamente pálida, xerose severa e histórico de cicatrização lentificada. Correlacionando os achados clínicos com a fisiopatologia do envelhecimento cutâneo, assinale a alternativa que justifica corretamente essas alterações:",
+                options: [
+                    "A xerose é explicada pela hiperatividade compensatória das glândulas sudoríparas, enquanto a palidez decorre da proliferação acelerada de células de Langerhans.",
+                    "O afinamento da epiderme leva à redução da produção de vitamina D e menor função imunológica, enquanto a pele seca decorre da diminuição da atividade das glândulas sebáceas e sudoríparas.",
+                    "A cicatrização lentificada deve-se à perda de gordura subcutânea exclusiva pela deficiência de hormônios sexuais, sem impacto da derme profunda.",
+                    "A palidez e a menor tolerância solar decorrem da apoptose generalizada dos folículos pilosos, que carream a melanina para a superfície epidérmica.",
+                    "O aumento compensatório do suprimento sanguíneo dérmico causa uma dissipação excessiva de calor corporal, justificando a flacidez tecidual."
+                ],
+                answer: 1,
+                commentary: "A) Incorreta. Há redução, não hiperatividade. B) CORRETA. O envelhecimento causa 'Thin Epidermis' (menos Vit D e Langerhans) e 'Dry Epidermis' (falha de glândulas sebáceas/sudoríparas). C) Incorreta. A derme também sofre afinamento e perda de suprimento. D) Incorreta. Palidez decorre da redução de melanócitos. E) Incorreta. Ocorre redução, não aumento do suprimento sanguíneo."
+            },
+            {
+                id: 4,
+                topic: "Fisiopatologia, Fatores Mecânicos e Alterações Fisiológicas",
+                enunciation: "Pacientes com lesão medular representam um grupo de extremo risco para o desenvolvimento de lesões tegumentares crônicas. Durante a visita na enfermaria de reabilitação neurológica, o preceptor questiona sobre a cascata de eventos que culmina na alta incidência dessas lesões neste perfil de paciente. Assinale a afirmativa correta:",
+                options: [
+                    "A hiperestesia tátil compensatória nas proeminências ósseas isquiáticas faz com que esses pacientes evitem a mudança de decúbito, gerando hipóxia tecidual.",
+                    "A eliminação da sensação de proteção impede que ocorra a alteração inconsciente de posição em resposta à pressão prolongada, especialmente durante os ciclos de sono.",
+                    "A lesão é predominantemente causada por infecção primária do periósteo devido à translocação bacteriana decorrente da incontinência intestinal crônica.",
+                    "O fator limitante da recuperação tecidual nestes pacientes é o espessamento patológico das fibras de colágeno causado pela espasticidade muscular reflexa.",
+                    "As úlceras trocantéricas são raras na população com lesão medular, uma vez que a insensibilidade afeta primariamente apenas os dermátomos sacrais distais."
+                ],
+                answer: 1,
+                commentary: "A) Incorreta. Ocorre insensibilidade, não hiperestesia. B) CORRETA. A perda da sensibilidade protetora anula o estímulo para mudar de posição. C) Incorreta. A causa é isquêmica por pressão, a infecção é secundária. D) Incorreta. Há perda de colágeno e fragilidade, não espessamento benéfico. E) Incorreta. Úlceras trocantéricas são muito comuns por imobilidade lateral."
+            },
+            {
+                id: 5,
+                topic: "Fisiopatologia, Fatores Mecânicos e Alterações Fisiológicas",
+                enunciation: "Um paciente crítico possui 'pele excessivamente seca', enquanto outro apresenta 'umidade constante por incontinência'. Em relação a esses achados e à biomecânica da lesão tecidual, conclui-se que:",
+                options: [
+                    "Apenas a pele úmida eleva o risco de ulceração devido ao aumento do coeficiente de atrito e maceração, sendo a pele seca um fator protetor contra adesões ao lençol.",
+                    "A pele excessivamente seca atua como fator de risco independente, propiciando rachaduras e possuindo barreira comprometida por lipídeos reduzidos, além de menor resistência à tração.",
+                    "A transpiração aumentada diminui o coeficiente de atrito, permitindo o deslizamento suave do paciente e protegendo a integridade capilar subcutânea.",
+                    "A adesão da pele aos lençóis por causa do excesso de umidade afeta diretamente a epiderme, não tendo capacidade de lesionar vasos sanguíneos subjacentes por estiramento.",
+                    "Tecidos com alto teor lipídico na epiderme são mais propensos a desenvolver lacerações mediadas exclusivamente por atrito linear."
+                ],
+                answer: 1,
+                commentary: "A) Incorreta. Ambos são riscos. B) CORRETA. Pele seca é fator independente por comprometer a barreira e resistência. C) Incorreta. Umidade aumenta o coeficiente de atrito (mais adesão). D) Incorreta. A adesão via umidade gera estiramento vascular (cisalhamento). E) Incorreta. Lipídeos mantêm a barreira e protegem contra lacerações."
+            },
+            {
+                id: 6,
+                topic: "Fisiopatologia, Fatores Mecânicos e Alterações Fisiológicas",
+                enunciation: "Um paciente submetido à cirurgia bariátrica evolui com síndrome disabsortiva severa e desnutrição proteico-calórica. É internado com sepse de foco tegumentar. A correlação laboratorial exata que justifica fisiopatologicamente a falência da viabilidade tecidual neste quadro é:",
+                options: [
+                    "Níveis elevados de proteína C reativa (PCR), que causam deposição excessiva de imunocomplexos no leito capilar.",
+                    "A hipoalbuminemia (albumina < 3,5 g/dL) gera redução da pressão oncótica e edema intersticial, que comprime a microcirculação e prejudica a entrega de oxigênio.",
+                    "A deficiência de vitamina D, secundária à atrofia da epiderme, reduz drasticamente a atividade das glândulas sebáceas locais.",
+                    "O aumento da capacidade de transporte de zinco pelo sangue acelera a angiogênese patológica.",
+                    "A alcalose metabólica induzida pela desnutrição inibe a proliferação de fibroblastos mediada por exossomas circulantes."
+                ],
+                answer: 1,
+                commentary: "A) Incorreta. PCR é marcador de inflamação, não causa deposição mecânica direta. B) CORRETA. Hipoalbuminemia leva ao edema, que comprime capilares e impede trocas gasosas/nutricionais. C) Incorreta. Vit D não regula primariamente as glândulas. D) Incorreta. Albumina baixa reduz transporte de zinco, prejudicando a cicatrização. E) Incorreta. Desnutrição costuma cursar com acidose metabólica em estados críticos."
+            },
+            // Tópico 2
+            {
+                id: 7,
+                topic: "Avaliação Clínica e Estadiamento (NPIAP)",
+                enunciation: "Paciente melanodérmica, 68 anos, acamada. O exame físico evidencia uma área localizada na região calcânea com coloração marrom-avermelhada, sem rompimento da epiderme. A área apresenta-se firme e discretamente mais fria que o tecido adjacente. Classificação:",
+                options: [
+                    "Lesão por Pressão Estágio 1, pois a pele encontra-se intacta.",
+                    "Lesão por Pressão Estágio 3, pela visualização do tecido adiposo.",
+                    "Suspeita de Lesão Profunda de Tecido (Deep Tissue Pressure Injury).",
+                    "Lesão por Pressão de Profundidade Desconhecida, pela escara preta.",
+                    "Maceração dérmica secundária, não estadiável."
+                ],
+                answer: 2,
+                commentary: "A) Incorreta. Estágio 1 é eritema não branqueável, não marrom/roxo. B) Incorreta. Pele está intacta. C) CORRETA. Coloração marrom/roxa em pele intacta sugere dano profundo por pressão/cisalhamento. D) Incorreta. Não há escara obscurecendo o leito. E) Incorreta. É uma lesão isquêmica clara."
+            },
+            {
+                id: 8,
+                topic: "Avaliação Clínica e Estadiamento (NPIAP)",
+                enunciation: "Úlcera trocantérica: 'Perda da espessura parcial da derme, leito róseo e úmido'. Maléolo lateral: 'bolha intacta preenchida por soro'. Estágios:",
+                options: [
+                    "Estágio 2 e Estágio 2.",
+                    "Estágio 2 e Suspeita de Lesão Profunda.",
+                    "Estágio 3 e Estágio 1.",
+                    "Estágio 1 e Estágio 2.",
+                    "Profundidade Desconhecida e Estágio 3."
+                ],
+                answer: 0,
+                commentary: "A) CORRETA. Perda parcial de derme e bolhas serosas são características definitivas do Estágio 2. B, C, D, E) Estão incorretas por erro de definição básica da NPIAP."
+            },
+            {
+                id: 9,
+                topic: "Avaliação Clínica e Estadiamento (NPIAP)",
+                enunciation: "Úlcera isquiática: base 100% coberta por tecido necrótico escuro (escara preta) aderido. Conduta e classificação:",
+                options: [
+                    "Antibioticoterapia empírica; Estágio 4.",
+                    "Hidrogel para desbridamento autolítico; Profundidade Desconhecida.",
+                    "Coletar swab; Suspeita de Lesão Profunda.",
+                    "Fechamento com retalho; Estágio 3.",
+                    "Matriz de colágeno; Profundidade Desconhecida."
+                ],
+                answer: 1,
+                commentary: "A) Incorreta. Não se fecha sem saber profundidade. B) CORRETA. Se a escara obscurece a base, a classificação é Profundidade Desconhecida. O hidrogel ajuda a amolecer para avaliação. C) Incorreta. Swab não é conduta inicial. D) Incorreta. Não se opera ferida com necrose seca sem preparo. E) Incorreta. Primeiro desbridar, depois tratar leito."
+            },
+            {
+                id: 10,
+                topic: "Escalas de Risco",
+                enunciation: "Assinale a alternativa que agrupa corretamente os parâmetros avaliados exclusivamente pela Escala de Braden:",
+                options: [
+                    "Idade, IMC, vasopressores, temperatura e incontinência.",
+                    "Percepção sensorial, umidade, atividade, mobilidade, nutrição e atrito/cisalhamento.",
+                    "Diabetes, neuropatia, albumina, atividade física e dor.",
+                    "Pulsos pediosos, percepção sensorial, umidade, atrito, cisalhamento e pressão capilar.",
+                    "Atividade, mobilidade, fraldas, nutrição, perfusão e saturação."
+                ],
+                answer: 1,
+                commentary: "A, C, D, E) Incorretas. Contêm fatores que não fazem parte do cálculo da pontuação de Braden. B) CORRETA. São as 6 subescalas oficiais da ferramenta."
+            },
+            {
+                id: 11,
+                topic: "Avaliação Clínica",
+                enunciation: "A tunelização em úlceras de decúbito significa fisio-anatomicamente que:",
+                options: [
+                    "Ocorreu uma epitelização precoce das bordas isolando o centro.",
+                    "Formou-se comunicação anômala entre dois órgãos internos.",
+                    "Há destruição tecidual progressiva que se dissemina criando trajetos sob a pele intacta por planos de menor resistência.",
+                    "O leito da ferida atingiu equilíbrio oncótico.",
+                    "O osso sofreu calcificação heterotópica projetando-se externamente."
+                ],
+                answer: 2,
+                commentary: "A, B, D, E) Incorretas. C) CORRETA. Tunelização é um trajeto linear em planos profundos causado por destruição tecidual progressiva sob as bordas."
+            },
+            {
+                id: 12,
+                topic: "Complicações",
+                enunciation: "Paciente com UP grau 4 evolui com febre e secreção purulenta. Suspeita-se de complicação óssea. Natureza e agente:",
+                options: [
+                    "Sepse por fístula; Pseudomonas.",
+                    "Osteomielite; Staphylococcus aureus.",
+                    "Tunelização estéril; Streptococcus.",
+                    "Endocardite; E. coli.",
+                    "Úlcera de Marjolin; S. epidermidis."
+                ],
+                answer: 1,
+                commentary: "A) Incorreta. B) CORRETA. Osteomielite é infecção óssea frequente em Estágio 4, com S. aureus como principal agente. C, D, E) Incorretas."
+            },
+            // Tópico 3
+            {
+                id: 13,
+                topic: "Tratamento e Exames",
+                enunciation: "No manejo de UP profunda com suspeita de invasão óssea, qual a conduta padronizada para exames e antibioticoterapia?",
+                options: [
+                    "Swab de superfície é o exame de escolha.",
+                    "Ultrassom e hemocultura periférica.",
+                    "Cultura de ferida tem pouco valor. A biópsia óssea é o único exame indicado para orientar a ATBterapia específica.",
+                    "Raio-x simples é preferível à RNM.",
+                    "Dosagem de PCR substitui a biópsia óssea."
+                ],
+                answer: 2,
+                commentary: "A, B, D, E) Incorretas. C) CORRETA. RNM é melhor imagem, mas biópsia óssea (padrão-ouro) define a bactéria real no osso, não na ferida superficial colonizada."
+            },
+            {
+                id: 14,
+                topic: "Curativos",
+                enunciation: "Leito 100% amarelado (fibrina) e exsudato em grande volume. Escolha adequada:",
+                options: [
+                    "Hidrogel e filme transparente clássico.",
+                    "Hidrocoloide em placa fina.",
+                    "Sulfadiazina de prata nas bordas.",
+                    "Alginato e espuma absorvente.",
+                    "Microagulhamento mecânico agressivo."
+                ],
+                answer: 3,
+                commentary: "A) Incorreta. Não maneja exsudato alto. B) Incorreta. Hidrocoloide satura rápido. C) Incorreta. D) CORRETA. Alginato tem alta capacidade de absorção para grandes volumes. E) Incorreta."
+            },
+            {
+                id: 15,
+                topic: "Perspectivas (Exossomos)",
+                enunciation: "Os exossomos atuam na ferida porque:",
+                options: [
+                    "São macrófagos sintéticos programados.",
+                    "São vesículas nanométricas que modulam o ambiente inflamatório, estimulam fibroblastos e síntese de colágeno.",
+                    "Consistem em estruturas de alginato puro que se expandem.",
+                    "Ressecam o ambiente da ferida.",
+                    "Previnem radiação UV."
+                ],
+                answer: 1,
+                commentary: "A, C, D, E) Incorretas. B) CORRETA. Exossomas são mediadores de comunicação intercelular que favorecem a regeneração celular avançada."
+            },
+            {
+                id: 16,
+                topic: "Cuidados de Pele",
+                enunciation: "Recomendação correta para antissépticos na higiene da face:",
+                options: [
+                    "Água fria e álcool a 70%.",
+                    "Clorexidina alcoólica amplamente.",
+                    "Secagem com fricção forte.",
+                    "Priorizar clorexidina aquosa para evitar necrose de córnea.",
+                    "Hidratação profilática é contraindicada."
+                ],
+                answer: 3,
+                commentary: "A, B, C, E) Incorretas. D) CORRETA. Clorexidina alcoólica é tóxica para a córnea; em face, usa-se apenas a aquosa."
+            },
+            {
+                id: 17,
+                topic: "Curativos - Escara",
+                enunciation: "Escara preta no calcâneo sem indicação cirúrgica de urgência. Conduta:",
+                options: [
+                    "Espuma absorvente seca.",
+                    "Hidrogel e filme transparente (desbridamento autolítico).",
+                    "Ácido hialurônico sem cobertura.",
+                    "Colagenase e alginato sob pressão.",
+                    "Nanopartículas por agulha de Jamshidi."
+                ],
+                answer: 1,
+                commentary: "A, C, D, E) Incorretas. B) CORRETA. Para escaras secas, o hidrogel doa umidade e o filme mantém, promovendo autólise enzimática natural."
+            },
+            {
+                id: 18,
+                topic: "Biomateriais",
+                enunciation: "Qual a função primária das matrizes fibrosas (fiber matrices)?",
+                options: [
+                    "Substituir proeminências ósseas.",
+                    "Destruir membranas bacterianas fisicamente.",
+                    "Funcionar como arcabouço (scaffold) para migração e proliferação celular.",
+                    "Extrair amostras para cultura.",
+                    "Transformar exsudato em sólido."
+                ],
+                answer: 2,
+                commentary: "A, B, D, E) Incorretas. C) CORRETA. Matrizes funcionam como 'andaime' estrutural para preenchimento de perdas teciduais profundas."
+            },
+            // Tópico 4
+            {
+                id: 19,
+                topic: "Tratamento Cirúrgico",
+                enunciation: "Biópsia de Jamshidi positiva para osteomielite. Conduta cirúrgica:",
+                options: [
+                    "Ressecção e enxerto imediato.",
+                    "Preencher com hidrocoloide e fechar.",
+                    "Adiar fechamento por 6 semanas enquanto trata osteomielite com ATB.",
+                    "Fechar com retalho imediato pela alta vascularização muscular.",
+                    "Amputação radical do sacro."
+                ],
+                answer: 2,
+                commentary: "A, B, D, E) Incorretas. C) CORRETA. Não se fecha retalho sobre osso infectado; primeiro trata-se a osteomielite."
+            },
+            {
+                id: 20,
+                topic: "Retalhos x Enxertos",
+                enunciation: "Superioridade técnica dos retalhos sobre enxertos em UP:",
+                options: [
+                    "Enxertos trombosam artérias de grosso calibre.",
+                    "Retalho transfere tecido denso pediculado, fornecendo acolchoamento e volume para espaço morto.",
+                    "Enxertos exigem desbridamento ósseo agressivo.",
+                    "Retalhos nutrem-se do exsudato da ferida.",
+                    "Enxertos não têm membrana basal."
+                ],
+                answer: 1,
+                commentary: "A, C, D, E) Incorretas. B) CORRETA. O retalho leva suprimento próprio e volume, essencial para áreas de pressão."
+            },
+            {
+                id: 21,
+                topic: "Anatomia e Retalhos",
+                enunciation: "Associe a localização da UP com o retalho correto:",
+                options: [
+                    "Isquiática — Tensor da fáscia lata.",
+                    "Trocantérica — Lombossacro transverso.",
+                    "Sacral — Sural reverso.",
+                    "Isquiática — Avanço posterior V-Y (bíceps femoral ou isquiotibiais).",
+                    "Calcânea — Glúteo máximo."
+                ],
+                answer: 3,
+                commentary: "A, B, C, E) Associações anatômicas erradas. D) CORRETA. V-Y de isquiotibiais é o padrão para reconstrução isquiática."
+            },
+            {
+                id: 22,
+                topic: "Técnica de Excisão",
+                enunciation: "Princípios da excisão de úlceras grau 4:",
+                options: [
+                    "Evitar desbridamento ósseo para não criar espaço morto.",
+                    "Ressecar radicalmente bursa, ossificações e desbridar osso até que esteja saudável e sangrante.",
+                    "Linha de sutura sobre o ápice da proeminência.",
+                    "Desenho deve violar territórios arteriais vizinhos.",
+                    "Desbridamento incompleto é técnica poupadora."
+                ],
+                answer: 1,
+                commentary: "A, C, D, E) Erros técnicos graves. B) CORRETA. A limpeza radical é a única forma de evitar recorrência e falha do retalho."
+            },
+            {
+                id: 23,
+                topic: "Recidiva",
+                enunciation: "Por que a taxa de recidiva é tão alta (30-40%)?",
+                options: [
+                    "Rejeição imunológica do retalho.",
+                    "Aumento da sensibilidade protetora no retalho.",
+                    "Manutenção dos fatores de risco (imobilidade, pressão/cisalhamento) sobre tecido menos elástico.",
+                    "Deficiência de Vitamina D que perfura o retalho.",
+                    "Uso de retalhos em vez de enxertos."
+                ],
+                answer: 2,
+                commentary: "A, B, D, E) Incorretas. C) CORRETA. A cirurgia não cura a causa (pressão), apenas reconstrói o dano. Se o paciente continua imóvel, abrirá novamente."
+            },
+            {
+                id: 24,
+                topic: "Pós-operatório",
+                enunciation: "Força máxima de tração da cicatriz ocorre em:",
+                options: [
+                    "7 a 10 dias.",
+                    "2 a 3 semanas.",
+                    "6 a 8 semanas.",
+                    "6 meses.",
+                    "12 a 18 meses."
+                ],
+                answer: 2,
+                commentary: "A, B, D, E) Incorretas. C) CORRETA. É o tempo biológico necessário para maturação do colágeno e resistência tênsil confiável."
+            }
+        ];
+
+        let userAnswers = new Array(questions.length).fill(null);
+        let score = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = questions.map((q, qIdx) => `
+                <div class="bg-white rounded-xl shadow-md p-6 mb-8 border-l-4 border-blue-500">
+                    <div class="flex items-center justify-between mb-4 border-b pb-2">
+                        <span class="text-xs font-bold uppercase text-blue-600 tracking-wider">${q.topic}</span>
+                        <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded text-xs font-mono">Q-${q.id}</span>
+                    </div>
+                    <p class="text-slate-800 font-semibold text-lg leading-relaxed mb-6">${q.enunciation}</p>
+                    
+                    <div class="space-y-3" id="options-${qIdx}">
+                        ${q.options.map((opt, oIdx) => `
+                            <button onclick="selectOption(${qIdx}, ${oIdx})" 
+                                    id="btn-${qIdx}-${oIdx}"
+                                    class="w-full text-left p-4 rounded-lg border-2 border-slate-200 transition-all hover:border-blue-300 flex gap-3">
+                                <span class="font-bold text-blue-500 uppercase">${String.fromCharCode(65 + oIdx)})</span>
+                                <span class="text-slate-700">${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="mt-6 flex flex-col md:flex-row gap-4">
+                        <button onclick="checkAnswer(${qIdx})" 
+                                id="check-${qIdx}"
+                                class="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-blue-700 transition-colors">
+                            Verificar Resposta
+                        </button>
+                    </div>
+
+                    <div id="feedback-${qIdx}" class="hidden-content mt-6 p-4 rounded-lg border-2">
+                        <p id="result-text-${qIdx}" class="font-bold mb-2"></p>
+                        <hr class="my-2 opacity-30">
+                        <div class="text-sm italic leading-relaxed">
+                            <h4 class="font-bold uppercase text-xs mb-1">Gabarito Comentado:</h4>
+                            <p>${q.commentary}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.selectOption = function(qIdx, oIdx) {
+            if (userAnswers[qIdx] !== null && document.getElementById(`feedback-${qIdx}`).style.display === 'block') return;
+
+            // Reset selection for this question
+            const btns = document.querySelectorAll(`#options-${qIdx} button`);
+            btns.forEach(b => b.classList.remove('selected', 'border-blue-500', 'bg-blue-50'));
+            
+            // Set new selection
+            userAnswers[qIdx] = oIdx;
+            document.getElementById(`btn-${qIdx}-${oIdx}`).classList.add('selected', 'border-blue-500', 'bg-blue-50');
+        };
+
+        window.checkAnswer = function(qIdx) {
+            const selected = userAnswers[qIdx];
+            if (selected === null) {
+                alert("Por favor, selecione uma alternativa primeiro.");
+                return;
+            }
+
+            const q = questions[qIdx];
+            const feedbackDiv = document.getElementById(`feedback-${qIdx}`);
+            const resultText = document.getElementById(`result-text-${qIdx}`);
+            const checkBtn = document.getElementById(`check-${qIdx}`);
+
+            feedbackDiv.style.display = 'block';
+            checkBtn.disabled = true;
+            checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            // Feedback visual nas alternativas
+            const btns = document.querySelectorAll(`#options-${qIdx} button`);
+            btns.forEach((btn, i) => {
+                if (i === q.answer) {
+                    btn.classList.add('correct');
+                } else if (i === selected) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            if (selected === q.answer) {
+                resultText.innerText = "✓ CORRETO!";
+                feedbackDiv.classList.add('correct');
+                score++;
+            } else {
+                resultText.innerText = "✗ INCORRETO";
+                feedbackDiv.classList.add('incorrect');
+            }
+
+            updateScore();
+        };
+
+        function updateScore() {
+            document.getElementById('score-display').innerText = `Acertos: ${score}/${questions.length}`;
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
